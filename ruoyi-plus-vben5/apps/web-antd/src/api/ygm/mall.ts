@@ -1,0 +1,116 @@
+import { alovaInstance } from '#/api/alova';
+
+export interface YgmMallCategoryVo {
+  id: number;
+  parentId?: number;
+  categoryName: string;
+  categoryIcon?: string;
+  sortOrder?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface YgmMallProductVo {
+  id: number;
+  categoryId: number;
+  productName: string;
+  mainImage?: string;
+  merchantType?: number;
+  isSubscription?: number;
+  subscriptionDiscount?: string;
+  isGroupBuy?: number;
+  groupBuyEndAt?: string;
+  salePrice?: string;
+  stock?: number;
+  salesCount?: number;
+  status?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface YgmMallOrderItemVo {
+  id: number;
+  orderId: number;
+  productId: number;
+  skuId?: number;
+  quantity: number;
+  salePrice?: string;
+  totalAmount?: string;
+  charityAmount?: string;
+}
+
+export interface YgmMallOrderVo {
+  id: number;
+  userId: number;
+  orderNo: string;
+  orderType?: number;
+  totalAmount?: string;
+  charityAmount?: string;
+  status?: number;
+  payStatus?: number;
+  createdAt?: string;
+  updatedAt?: string;
+  items?: YgmMallOrderItemVo[];
+}
+
+export interface TableDataInfo<T> {
+  total: number;
+  rows: T[];
+}
+
+export interface PageQuery {
+  pageNum?: number;
+  pageSize?: number;
+}
+
+export interface YgmMallCategoryQuery extends PageQuery {
+  parentId?: number;
+  categoryName?: string;
+}
+
+export interface YgmMallProductQuery extends PageQuery {
+  categoryId?: number;
+  productName?: string;
+  status?: number;
+}
+
+export interface YgmMallOrderQuery extends PageQuery {
+  orderNo?: string;
+  userId?: number;
+  status?: number;
+  payStatus?: number;
+}
+
+export interface YgmMallProductStatusChangeBody {
+  productId: number;
+  status: number;
+}
+
+export function ygmMallCategoryList(params: YgmMallCategoryQuery) {
+  return alovaInstance.Get<TableDataInfo<YgmMallCategoryVo>>('/ygm/mall/category/list', { params });
+}
+
+export function ygmMallCategoryDetail(id: number) {
+  return alovaInstance.Get<YgmMallCategoryVo>(`/ygm/mall/category/${id}`);
+}
+
+export function ygmMallProductList(params: YgmMallProductQuery) {
+  return alovaInstance.Get<TableDataInfo<YgmMallProductVo>>('/ygm/mall/product/list', { params });
+}
+
+export function ygmMallProductDetail(id: number) {
+  return alovaInstance.Get<YgmMallProductVo>(`/ygm/mall/product/${id}`);
+}
+
+export function ygmMallProductChangeStatus(data: YgmMallProductStatusChangeBody) {
+  return alovaInstance.Post('/ygm/mall/product/changeStatus', data);
+}
+
+export function ygmMallOrderList(params: YgmMallOrderQuery) {
+  return alovaInstance.Get<TableDataInfo<YgmMallOrderVo>>('/ygm/mall/order/list', { params });
+}
+
+export function ygmMallOrderDetail(id: number) {
+  return alovaInstance.Get<YgmMallOrderVo>(`/ygm/mall/order/${id}`);
+}
+
