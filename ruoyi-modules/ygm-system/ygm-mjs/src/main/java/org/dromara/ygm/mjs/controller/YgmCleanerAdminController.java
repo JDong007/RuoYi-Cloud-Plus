@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/ygm/mjs")
+@RequestMapping("/mjs")
 public class YgmCleanerAdminController extends BaseController {
 
     private final IYgmCleanerAdminService ygmCleanerAdminService;

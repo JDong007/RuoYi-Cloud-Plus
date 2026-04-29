@@ -1,4 +1,4 @@
-import { alovaInstance } from '#/api/alova';
+import { alovaInstance } from '#/utils/http';
 
 export interface YgmMallCategoryVo {
   id: number;
@@ -81,9 +81,50 @@ export interface YgmMallOrderQuery extends PageQuery {
   payStatus?: number;
 }
 
+export interface YgmMallBrandVo {
+  id: number;
+  brandName: string;
+  brandLogo?: string;
+  brandDesc?: string;
+  sortOrder?: number;
+  status?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface YgmMallProductStatusChangeBody {
   productId: number;
   status: number;
+}
+
+export interface YgmMallOrderStatusChangeBody {
+  orderId: number;
+  status: number;
+}
+
+export interface YgmMallBrandQuery extends PageQuery {
+  brandName?: string;
+  status?: number;
+}
+
+export function ygmMallBrandList(params: YgmMallBrandQuery) {
+  return alovaInstance.Get<TableDataInfo<YgmMallBrandVo>>('/ygm/mall/brand/list', { params });
+}
+
+export function ygmMallBrandDetail(id: number) {
+  return alovaInstance.Get<YgmMallBrandVo>(`/ygm/mall/brand/${id}`);
+}
+
+export function ygmMallBrandCreate(data: Omit<YgmMallBrandVo, 'id' | 'createdAt' | 'updatedAt'>) {
+  return alovaInstance.Post('/ygm/mall/brand/create', data);
+}
+
+export function ygmMallBrandUpdate(data: YgmMallBrandVo) {
+  return alovaInstance.Post('/ygm/mall/brand/update', data);
+}
+
+export function ygmMallBrandDelete(ids: number[]) {
+  return alovaInstance.Post('/ygm/mall/brand/delete', ids);
 }
 
 export function ygmMallCategoryList(params: YgmMallCategoryQuery) {
@@ -94,12 +135,40 @@ export function ygmMallCategoryDetail(id: number) {
   return alovaInstance.Get<YgmMallCategoryVo>(`/ygm/mall/category/${id}`);
 }
 
+export function ygmMallCategoryCreate(data: Omit<YgmMallCategoryVo, 'id' | 'createdAt' | 'updatedAt'>) {
+  return alovaInstance.Post('/ygm/mall/category/create', data);
+}
+
+export function ygmMallCategoryUpdate(data: YgmMallCategoryVo) {
+  return alovaInstance.Post('/ygm/mall/category/update', data);
+}
+
+export function ygmMallCategoryDelete(ids: number[]) {
+  return alovaInstance.Post('/ygm/mall/category/delete', ids);
+}
+
 export function ygmMallProductList(params: YgmMallProductQuery) {
   return alovaInstance.Get<TableDataInfo<YgmMallProductVo>>('/ygm/mall/product/list', { params });
 }
 
 export function ygmMallProductDetail(id: number) {
   return alovaInstance.Get<YgmMallProductVo>(`/ygm/mall/product/${id}`);
+}
+
+export function ygmMallProductCreate(data: Omit<YgmMallProductVo, 'id' | 'createdAt' | 'updatedAt' | 'salesCount'>) {
+  return alovaInstance.Post('/ygm/mall/product/create', data);
+}
+
+export function ygmMallProductUpdate(data: YgmMallProductVo) {
+  return alovaInstance.Post('/ygm/mall/product/update', data);
+}
+
+export function ygmMallProductDelete(ids: number[]) {
+  return alovaInstance.Post('/ygm/mall/product/delete', ids);
+}
+
+export function ygmMallProductBatchChangeStatus(productIds: number[], status: number) {
+  return alovaInstance.Post('/ygm/mall/product/batchChangeStatus', { productIds, status });
 }
 
 export function ygmMallProductChangeStatus(data: YgmMallProductStatusChangeBody) {
@@ -112,5 +181,9 @@ export function ygmMallOrderList(params: YgmMallOrderQuery) {
 
 export function ygmMallOrderDetail(id: number) {
   return alovaInstance.Get<YgmMallOrderVo>(`/ygm/mall/order/${id}`);
+}
+
+export function ygmMallOrderChangeStatus(data: YgmMallOrderStatusChangeBody) {
+  return alovaInstance.Post('/ygm/mall/order/changeStatus', data);
 }
 

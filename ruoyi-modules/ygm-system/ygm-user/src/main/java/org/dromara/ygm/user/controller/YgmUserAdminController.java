@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/ygm/user")
+@RequestMapping("/user")
 public class YgmUserAdminController extends BaseController {
 
     private final IYgmUserAdminService ygmUserAdminService;

@@ -13,5 +13,13 @@ public interface IYgmMallProductAdminService {
     YgmMallProductVo queryById(Long id);
 
     boolean changeStatus(YgmMallProductStatusBo bo);
+
+    boolean insert(YgmMallProductBo bo);
+
+    boolean update(YgmMallProductBo bo);
+
+    boolean deleteByIds(Long[] ids);
+
+    boolean batchChangeStatus(Long[] productIds, Integer status);
 }
 

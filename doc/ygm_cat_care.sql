@@ -1017,3 +1017,22 @@ CREATE TABLE `ygm_withdraw` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='提现申请表';
 
 SET FOREIGN_KEY_CHECKS=1;
+
+-- ----------------------------
+-- Table structure for table ygm_mall_brand
+-- ----------------------------
+DROP TABLE IF EXISTS `ygm_mall_brand`;
+CREATE TABLE `ygm_mall_brand` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '品牌ID',
+  `brand_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '品牌名称',
+  `brand_logo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '品牌Logo',
+  `brand_desc` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '品牌描述',
+  `sort_order` int(11) DEFAULT '0' COMMENT '排序',
+  `status` tinyint(1) DEFAULT '1' COMMENT '状态：0-禁用 1-启用',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted_at` datetime DEFAULT NULL COMMENT '软删除时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_brand_name` (`brand_name`),
+  KEY `idx_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='商城品牌表';

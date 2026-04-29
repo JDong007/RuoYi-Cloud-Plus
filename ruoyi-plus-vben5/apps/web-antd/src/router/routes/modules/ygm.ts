@@ -41,6 +41,12 @@ const routes: RouteRecordRaw[] = [
             meta: { title: '类目管理' },
           },
           {
+            name: 'YgmMallBrand',
+            path: '/ygm/mall/brand',
+            component: () => import('#/views/ygm/mall/brand/index.vue'),
+            meta: { title: '品牌管理' },
+          },
+          {
             name: 'YgmMallProduct',
             path: '/ygm/mall/product',
             component: () => import('#/views/ygm/mall/product/index.vue'),
@@ -53,25 +59,78 @@ const routes: RouteRecordRaw[] = [
             meta: { title: '订单管理' },
           },
         ],
-        meta: {
-          title: '商城',
-        },
       },
       {
         name: 'YgmSocial',
         path: '/ygm/social',
-        component: () => import('#/views/ygm/social/index.vue'),
+        redirect: '/ygm/social/moment',
         meta: {
           title: '咪圈治理',
         },
+        children: [
+          {
+            name: 'YgmSocialMoment',
+            path: '/ygm/social/moment',
+            component: () => import('#/views/ygm/social/moment/index.vue'),
+            meta: { title: '动态治理' },
+          },
+        ],
       },
       {
         name: 'YgmAdoption',
         path: '/ygm/adoption',
-        component: () => import('#/views/ygm/adoption/index.vue'),
+        redirect: '/ygm/adoption/listing',
         meta: {
           title: '领养治理',
         },
+        children: [
+          {
+            name: 'YgmAdoptionListing',
+            path: '/ygm/adoption/listing',
+            component: () => import('#/views/ygm/adoption/listing/index.vue'),
+            meta: { title: '送养信息' },
+          },
+          {
+            name: 'YgmAdoptionApply',
+            path: '/ygm/adoption/apply',
+            component: () => import('#/views/ygm/adoption/apply/index.vue'),
+            meta: { title: '领养申请' },
+          },
+        ],
+      },
+      {
+        name: 'YgmOperation',
+        path: '/ygm/operation',
+        redirect: '/ygm/operation/evaluation',
+        meta: {
+          title: '运营管理',
+        },
+        children: [
+          {
+            name: 'YgmOperationEvaluation',
+            path: '/ygm/operation/evaluation',
+            component: () => import('#/views/ygm/operation/evaluation/index.vue'),
+            meta: { title: '评价管理' },
+          },
+          {
+            name: 'YgmOperationLostCat',
+            path: '/ygm/operation/lost-cat',
+            component: () => import('#/views/ygm/operation/lost-cat/index.vue'),
+            meta: { title: '寻猫启示管理' },
+          },
+          {
+            name: 'YgmOperationAiScore',
+            path: '/ygm/operation/ai-score',
+            component: () => import('#/views/ygm/operation/ai-score/index.vue'),
+            meta: { title: 'AI评分管理' },
+          },
+          {
+            name: 'YgmOperationRescueMap',
+            path: '/ygm/operation/rescue-map',
+            component: () => import('#/views/ygm/operation/rescue-map/index.vue'),
+            meta: { title: '救助地图' },
+          },
+        ],
       },
     ],
   },

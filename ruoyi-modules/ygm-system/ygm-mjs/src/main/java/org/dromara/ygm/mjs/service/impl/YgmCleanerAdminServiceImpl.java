@@ -18,7 +18,6 @@ import org.dromara.ygm.mjs.service.IYgmCleanerAdminService;
 import org.dromara.ygm.user.api.model.YgmUserSummary;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -51,7 +50,7 @@ public class YgmCleanerAdminServiceImpl implements IYgmCleanerAdminService {
         lqw.orderByDesc(YgmCleanerProfile::getCreatedAt);
 
         Page<YgmCleanerProfile> page = ygmCleanerProfileMapper.selectPage(pageQuery.build(), lqw);
-        Page<YgmCleanerVo> voPage = page.convert(this::toVoWithoutUser);
+        Page<YgmCleanerVo> voPage = (Page<YgmCleanerVo>) page.convert(this::toVoWithoutUser);
 
         // 补齐关联用户摘要
         List<YgmCleanerVo> records = voPage.getRecords();

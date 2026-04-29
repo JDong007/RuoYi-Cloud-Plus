@@ -1,17 +1,18 @@
 <!--
 Sync Impact Report
 
-- Version change: 1.0.0 → 1.1.0
+- Version change: 1.1.0 → 1.1.1
 - Modified principles:
-  - V. Compatibility & Change Management → V. Compatibility & Change Management (expanded with DB schema change rules)
+  - N/A (technology stack clarification only)
 - Added sections: N/A
 - Removed sections: N/A
 - Templates requiring updates:
-  - ✅ updated: .specify/templates/plan-template.md
-  - ✅ updated: .specify/templates/tasks-template.md
-  - ⚠ pending: .specify/templates/spec-template.md (kept generic; no constitution-coupled gates)
-  - ⚠ pending: .specify/templates/checklist-template.md (kept generic)
-  - ⚠ pending: .specify/templates/agent-file-template.md (kept generic)
+  - ✅ updated: .specify/templates/plan-template.md (added antdv-next to frontend dependencies)
+  - ✅ updated: .specify/memory/constitution.md (clarified frontend UI library)
+  - ✅ updated: .specify/templates/tasks-template.md (no change needed)
+  - ✅ updated: .specify/templates/spec-template.md (kept generic; no constitution-coupled gates)
+  - ✅ updated: .specify/templates/checklist-template.md (kept generic)
+  - ✅ updated: .specify/templates/agent-file-template.md (kept generic)
 - Deferred TODOs:
   - TODO(RATIFICATION_DATE): original adoption date is unknown in this repo snapshot
 -->
@@ -70,6 +71,7 @@ Sync Impact Report
 
 ### Frontend (`ruoyi-plus-vben5/`)
 - Vben5 monorepo, **Vue 3 + TypeScript**, Node 20+ with **pnpm** and **turbo**.
+- UI component library: **antdv-next** (the Vue 3 successor to `ant-design-vue`; NOT the legacy `ant-design-vue` v1/v3 branch).
 - Primary app likely lives under `ruoyi-plus-vben5/apps/web-antd/` (do not assume other apps are deployed unless specified).
 
 ### Shared Constraints
@@ -110,4 +112,4 @@ This constitution defines non-negotiable engineering rules for this repository.
 - Feature plans MUST include a “Constitution Check” section and list the relevant gates.
 - Reviews MUST check for: boundary contract adherence, security defaults, quality gates, and observability.
 
-**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE): unknown original adoption date | **Last Amended**: 2026-04-27
+**Version**: 1.1.1 | **Ratified**: TODO(RATIFICATION_DATE): unknown original adoption date | **Last Amended**: 2026-04-29

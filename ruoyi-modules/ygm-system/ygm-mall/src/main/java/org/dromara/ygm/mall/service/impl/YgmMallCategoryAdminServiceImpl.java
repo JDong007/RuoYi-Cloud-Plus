@@ -38,6 +38,35 @@ public class YgmMallCategoryAdminServiceImpl implements IYgmMallCategoryAdminSer
         return toVo(entity);
     }
 
+    @Override
+    public boolean insert(YgmMallCategoryBo bo) {
+        YgmMallCategory entity = new YgmMallCategory();
+        entity.setParentId(bo.getParentId());
+        entity.setCategoryName(bo.getCategoryName());
+        entity.setCategoryIcon(bo.getCategoryIcon());
+        entity.setSortOrder(bo.getSortOrder());
+        return categoryMapper.insert(entity) > 0;
+    }
+
+    @Override
+    public boolean update(YgmMallCategoryBo bo) {
+        YgmMallCategory entity = new YgmMallCategory();
+        entity.setId(bo.getId());
+        entity.setParentId(bo.getParentId());
+        entity.setCategoryName(bo.getCategoryName());
+        entity.setCategoryIcon(bo.getCategoryIcon());
+        entity.setSortOrder(bo.getSortOrder());
+        return categoryMapper.updateById(entity) > 0;
+    }
+
+    @Override
+    public boolean deleteByIds(Long[] ids) {
+        if (ids == null || ids.length == 0) {
+            return false;
+        }
+        return categoryMapper.deleteBatchIds(java.util.Arrays.asList(ids)) > 0;
+    }
+
     private static YgmMallCategoryVo toVo(YgmMallCategory entity) {
         if (entity == null) {
             return null;

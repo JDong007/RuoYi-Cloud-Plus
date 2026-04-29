@@ -1,6 +1,7 @@
 package org.dromara.ygm.mall.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.StringUtils;
@@ -13,6 +14,8 @@ import org.dromara.ygm.mall.domain.vo.YgmMallProductVo;
 import org.dromara.ygm.mall.mapper.YgmMallProductMapper;
 import org.dromara.ygm.mall.service.IYgmMallProductAdminService;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 public class YgmMallProductAdminServiceImpl implements IYgmMallProductAdminService {
@@ -56,6 +59,65 @@ public class YgmMallProductAdminServiceImpl implements IYgmMallProductAdminServi
         }
         entity.setStatus(bo.getStatus());
         return productMapper.updateById(entity) > 0;
+    }
+
+    @Override
+    public boolean insert(YgmMallProductBo bo) {
+        YgmMallProduct entity = new YgmMallProduct();
+        entity.setCategoryId(bo.getCategoryId());
+        entity.setProductName(bo.getProductName());
+        entity.setProductDesc(bo.getProductDesc());
+        entity.setMainImage(bo.getMainImage());
+        entity.setMerchantType(bo.getMerchantType());
+        entity.setIsSubscription(bo.getIsSubscription());
+        entity.setSubscriptionDiscount(bo.getSubscriptionDiscount());
+        entity.setIsGroupBuy(bo.getIsGroupBuy());
+        entity.setGroupBuyEndAt(bo.getGroupBuyEndAt());
+        entity.setSalePrice(bo.getSalePrice());
+        entity.setStock(bo.getStock());
+        entity.setStatus(bo.getStatus());
+        return productMapper.insert(entity) > 0;
+    }
+
+    @Override
+    public boolean update(YgmMallProductBo bo) {
+        YgmMallProduct entity = new YgmMallProduct();
+        entity.setId(bo.getId());
+        entity.setCategoryId(bo.getCategoryId());
+        entity.setProductName(bo.getProductName());
+        entity.setProductDesc(bo.getProductDesc());
+        entity.setMainImage(bo.getMainImage());
+        entity.setMerchantType(bo.getMerchantType());
+        entity.setIsSubscription(bo.getIsSubscription());
+        entity.setSubscriptionDiscount(bo.getSubscriptionDiscount());
+        entity.setIsGroupBuy(bo.getIsGroupBuy());
+        entity.setGroupBuyEndAt(bo.getGroupBuyEndAt());
+        entity.setSalePrice(bo.getSalePrice());
+        entity.setStock(bo.getStock());
+        entity.setStatus(bo.getStatus());
+        return productMapper.updateById(entity) > 0;
+    }
+
+    @Override
+    public boolean deleteByIds(Long[] ids) {
+        if (ids == null || ids.length == 0) {
+            return false;
+        }
+        LambdaUpdateWrapper<YgmMallProduct> luw = new LambdaUpdateWrapper<>();
+        luw.in(YgmMallProduct::getId, (Object[]) ids);
+        luw.set(YgmMallProduct::getDeletedAt, LocalDateTime.now());
+        return productMapper.update(luw) > 0;
+    }
+
+    @Override
+    public boolean batchChangeStatus(Long[] productIds, Integer status) {
+        if (productIds == null || productIds.length == 0 || status == null) {
+            return false;
+        }
+        LambdaUpdateWrapper<YgmMallProduct> luw = new LambdaUpdateWrapper<>();
+        luw.in(YgmMallProduct::getId, (Object[]) productIds);
+        luw.set(YgmMallProduct::getStatus, status);
+        return productMapper.update(luw) > 0;
     }
 
     private static YgmMallProductVo toVo(YgmMallProduct entity) {

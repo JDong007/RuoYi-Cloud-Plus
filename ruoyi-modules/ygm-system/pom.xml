@@ -22,6 +22,8 @@
         <module>ygm-mall</module>
         <module>ygm-social</module>
         <module>ygm-adoption</module>
+        <module>ygm-operation</module>
+        <module>ygm-admin</module>
     </modules>
 
 </project>

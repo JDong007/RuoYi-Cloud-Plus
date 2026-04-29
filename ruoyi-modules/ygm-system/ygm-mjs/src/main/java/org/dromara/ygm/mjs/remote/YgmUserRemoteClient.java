@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-@Component
+@Component("mjsUserRemoteClient")
 public class YgmUserRemoteClient {
 
     @DubboReference

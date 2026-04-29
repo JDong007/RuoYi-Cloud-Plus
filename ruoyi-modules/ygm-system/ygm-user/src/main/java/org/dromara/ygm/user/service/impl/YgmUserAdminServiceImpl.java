@@ -45,7 +45,7 @@ public class YgmUserAdminServiceImpl implements IYgmUserAdminService {
         lqw.orderByDesc(YgmUser::getCreatedAt);
 
         Page<YgmUser> page = ygmUserMapper.selectPage(pageQuery.build(), lqw);
-        Page<YgmUserVo> voPage = page.convert(this::toVo);
+        Page<YgmUserVo> voPage = (Page<YgmUserVo>) page.convert(this::toVo);
         return TableDataInfo.build(voPage);
     }
 

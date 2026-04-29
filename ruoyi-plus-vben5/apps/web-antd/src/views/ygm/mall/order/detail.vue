@@ -1,5 +1,5 @@
 <template>
-  <BasicDrawer title="订单详情" v-bind="drawerProps">
+  <Drawer title="订单详情" v-bind="drawerProps">
     <Descriptions bordered :column="1" size="small">
       <DescriptionsItem label="ID">{{ detail?.id }}</DescriptionsItem>
       <DescriptionsItem label="订单号">{{ detail?.orderNo }}</DescriptionsItem>
@@ -23,13 +23,13 @@
         size="small"
       />
     </div>
-  </BasicDrawer>
+  </Drawer>
 </template>
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
-import { BasicDrawer, useVbenDrawer } from '@vben/common-ui';
-import { Descriptions, DescriptionsItem, Table } from 'ant-design-vue';
+import { useVbenDrawer } from '@vben/common-ui';
+import { Descriptions, DescriptionsItem, Table } from 'antdv-next';
 
 import type { YgmMallOrderVo } from '#/api/ygm/mall';
 import { ygmMallOrderDetail } from '#/api/ygm/mall';

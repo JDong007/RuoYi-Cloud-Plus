@@ -1,5 +1,5 @@
 <template>
-  <BasicDrawer title="类目详情" v-bind="drawerProps">
+  <Drawer title="类目详情" v-bind="drawerProps">
     <Descriptions bordered :column="1" size="small">
       <DescriptionsItem label="ID">{{ detail?.id }}</DescriptionsItem>
       <DescriptionsItem label="父类目ID">{{ detail?.parentId ?? '-' }}</DescriptionsItem>
@@ -8,13 +8,13 @@
       <DescriptionsItem label="创建时间">{{ detail?.createdAt ?? '-' }}</DescriptionsItem>
       <DescriptionsItem label="更新时间">{{ detail?.updatedAt ?? '-' }}</DescriptionsItem>
     </Descriptions>
-  </BasicDrawer>
+  </Drawer>
 </template>
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
-import { BasicDrawer, useVbenDrawer } from '@vben/common-ui';
-import { Descriptions, DescriptionsItem } from 'ant-design-vue';
+import { useVbenDrawer } from '@vben/common-ui';
+import { Descriptions, DescriptionsItem } from 'antdv-next';
 
 import type { YgmMallCategoryVo } from '#/api/ygm/mall';
 import { ygmMallCategoryDetail } from '#/api/ygm/mall';

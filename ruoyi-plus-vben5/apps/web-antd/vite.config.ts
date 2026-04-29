@@ -26,7 +26,7 @@ export default defineConfig(async () => {
             changeOrigin: true,
             rewrite: (path) => path.replace(/^\/api/, ''),
             // mock代理目标地址
-            target: 'http://192.168.2.204:8090',
+            target: 'http://localhost:8090',
             ws: true,
           },
         },

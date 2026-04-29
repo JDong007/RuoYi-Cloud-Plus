@@ -7,7 +7,9 @@ import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.ygm.mall.domain.YgmMallOrder;
 import org.dromara.ygm.mall.domain.YgmMallOrderItem;
+import org.dromara.common.core.exception.ServiceException;
 import org.dromara.ygm.mall.domain.bo.YgmMallOrderBo;
+import org.dromara.ygm.mall.domain.bo.YgmMallOrderStatusBo;
 import org.dromara.ygm.mall.domain.vo.YgmMallOrderItemVo;
 import org.dromara.ygm.mall.domain.vo.YgmMallOrderVo;
 import org.dromara.ygm.mall.mapper.YgmMallOrderItemMapper;
@@ -54,6 +56,19 @@ public class YgmMallOrderAdminServiceImpl implements IYgmMallOrderAdminService {
             .orderByAsc(YgmMallOrderItem::getId));
         vo.setItems(items.stream().map(YgmMallOrderAdminServiceImpl::toItemVo).toList());
         return vo;
+    }
+
+    @Override
+    public boolean updateStatus(YgmMallOrderStatusBo bo) {
+        if (bo.getOrderId() == null || bo.getStatus() == null) {
+            throw new ServiceException("参数错误");
+        }
+        YgmMallOrder order = orderMapper.selectById(bo.getOrderId());
+        if (order == null || order.getDeletedAt() != null) {
+            throw new ServiceException("订单不存在");
+        }
+        order.setStatus(bo.getStatus());
+        return orderMapper.updateById(order) > 0;
     }
 
     private static YgmMallOrderVo toVoWithoutItems(YgmMallOrder entity) {

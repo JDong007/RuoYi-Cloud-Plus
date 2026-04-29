@@ -55,6 +55,7 @@
     "echarts": "catalog:",
     "lodash-es": "catalog:",
     "motion-v": "catalog:",
+    "ol": "^10.9.0",
     "pinia": "catalog:",
     "tinymce": "catalog:",
     "unplugin-vue-components": "catalog:",

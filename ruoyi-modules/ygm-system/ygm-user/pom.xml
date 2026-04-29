@@ -36,7 +36,9 @@
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ygm-api-user</artifactId>
+            <version>${revision}</version>
         </dependency>
+
     </dependencies>
 
 </project>

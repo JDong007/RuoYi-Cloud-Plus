@@ -10,5 +10,11 @@ public interface IYgmMallCategoryAdminService {
     TableDataInfo<YgmMallCategoryVo> queryPageList(YgmMallCategoryBo bo, PageQuery pageQuery);
 
     YgmMallCategoryVo queryById(Long id);
+
+    boolean insert(YgmMallCategoryBo bo);
+
+    boolean update(YgmMallCategoryBo bo);
+
+    boolean deleteByIds(Long[] ids);
 }
 

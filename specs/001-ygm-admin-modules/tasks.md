@@ -1,7 +1,6 @@
 ---
 
-description: "Tasks for admin modules 1-4 implementation"
----
+## description: "Tasks for admin modules 1-4 implementation"
 
 # Tasks: 约个喵管理后台（模块1-4）
 
@@ -16,21 +15,21 @@ description: "Tasks for admin modules 1-4 implementation"
 
 - **[P]**: Can run in parallel (different files, no dependencies)  
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)  
-- Each task includes exact file paths.  
+- Each task includes exact file paths.
 
 ## Phase 1: Setup (Shared Infrastructure)
 
 **Purpose**: Establish the required repo/module structure for ygm business domains and admin UI area.
 
-- [x] T001 Add ygm module aggregator `ruoyi-modules/ygm-system/pom.xml`
-- [x] T002 Update module list in `ruoyi-modules/pom.xml` to include `ygm-system`
-- [x] T003 [P] Add child module `ruoyi-modules/ygm-system/ygm-user/pom.xml`
-- [x] T004 [P] Add child module `ruoyi-modules/ygm-system/ygm-mjs/pom.xml`
-- [x] T005 [P] Add child module `ruoyi-modules/ygm-system/ygm-mall/pom.xml`
-- [x] T006 [P] Add child module `ruoyi-modules/ygm-system/ygm-social/pom.xml`
-- [x] T007 [P] Add child module `ruoyi-modules/ygm-system/ygm-adoption/pom.xml`
-- [x] T008 Add ygm user API contract module `ruoyi-api/ygm-api-user/pom.xml`
-- [x] T009 Update module list in `ruoyi-api/pom.xml` to include `ygm-api-user`
+- T001 Add ygm module aggregator `ruoyi-modules/ygm-system/pom.xml`
+- T002 Update module list in `ruoyi-modules/pom.xml` to include `ygm-system`
+- T003 [P] Add child module `ruoyi-modules/ygm-system/ygm-user/pom.xml`
+- T004 [P] Add child module `ruoyi-modules/ygm-system/ygm-mjs/pom.xml`
+- T005 [P] Add child module `ruoyi-modules/ygm-system/ygm-mall/pom.xml`
+- T006 [P] Add child module `ruoyi-modules/ygm-system/ygm-social/pom.xml`
+- T007 [P] Add child module `ruoyi-modules/ygm-system/ygm-adoption/pom.xml`
+- T008 Add ygm user API contract module `ruoyi-api/ygm-api-user/pom.xml`
+- T009 Update module list in `ruoyi-api/pom.xml` to include `ygm-api-user`
 
 ---
 
@@ -40,13 +39,13 @@ description: "Tasks for admin modules 1-4 implementation"
 
 **⚠️ CRITICAL**: No user story work should start until this phase is complete.
 
-- [ ] T010 Confirm schema baseline `doc/ygm_cat_care.sql` matches current DB `ygm_cat_care` (update file if needed)
-- [x] T011 Define common admin paging/filter request conventions for ygm endpoints in `ruoyi-modules/ygm-system/ygm-system-common/README.md` (or create `ruoyi-modules/ygm-system/README.md` if no common module is used)
-- [x] T012 [P] Define ygm-user RPC contract types in `ruoyi-api/ygm-api-user/src/main/java/**` (DTO + service interface)
-- [x] T013 Implement ygm-user RPC provider skeleton in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**` (service implementation + exposure)
-- [x] T014 Implement ygm-user RPC consumer wiring in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**` (client adapter used by MJS services)
-- [x] T015 [P] Create admin menu/routing entry placeholder for “约个喵 / ygm” in `ruoyi-plus-vben5/apps/web-antd/src/router/**`
-- [x] T016 [P] Create ygm module page folder skeleton in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/` (users, mjs, mall, social, adoption)
+- T010 Confirm schema baseline `doc/ygm_cat_care.sql` matches current DB `ygm_cat_care` (update file if needed)
+- T011 Define common admin paging/filter request conventions for ygm endpoints in `ruoyi-modules/ygm-system/ygm-system-common/README.md` (or create `ruoyi-modules/ygm-system/README.md` if no common module is used)
+- T012 [P] Define ygm-user RPC contract types in `ruoyi-api/ygm-api-user/src/main/java/`** (DTO + service interface)
+- T013 Implement ygm-user RPC provider skeleton in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**` (service implementation + exposure)
+- T014 Implement ygm-user RPC consumer wiring in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**` (client adapter used by MJS services)
+- T015 [P] Create admin menu/routing entry placeholder for “约个喵 / ygm” in `ruoyi-plus-vben5/apps/web-antd/src/router/**`
+- T016 [P] Create ygm module page folder skeleton in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/` (users, mjs, mall, social, adoption)
 
 **Checkpoint**: Foundation ready — user story implementation can now begin.
 
@@ -57,32 +56,33 @@ description: "Tasks for admin modules 1-4 implementation"
 **Goal**: Admin can list/filter users and cleaners, view details, and update key status fields; cleaner views include linked user summary.
 
 **Independent Test**:
+
 - Users: filter by phone/status → open user detail
 - Cleaners: filter → open cleaner detail (linked user summary visible) → update status/progress and verify list/detail consistency
 
 ### Backend (ygm-user)
 
-- [x] T017 [P] [US1] Create ygm-user entity/model mapping for `ygm_user` in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**/domain/**`
-- [x] T018 [P] [US1] Create ygm-user mapper/repository for list/detail queries in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**/mapper/**`
-- [x] T019 [US1] Implement ygm-user admin service (list/detail/status update) in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**/service/**`
-- [x] T020 [US1] Implement ygm-user admin controller endpoints in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**/controller/**`
+- T017 [P] [US1] Create ygm-user entity/model mapping for `ygm_user` in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**/domain/`**
+- T018 [P] [US1] Create ygm-user mapper/repository for list/detail queries in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**/mapper/**`
+- T019 [US1] Implement ygm-user admin service (list/detail/status update) in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**/service/**`
+- T020 [US1] Implement ygm-user admin controller endpoints in `ruoyi-modules/ygm-system/ygm-user/src/main/java/**/controller/**`
 
 ### Backend (ygm-mjs)
 
-- [x] T021 [P] [US1] Create ygm-mjs entity/model mapping for `ygm_cleaner_profile` in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/domain/**`
-- [x] T022 [P] [US1] Create ygm-mjs mapper/repository for list/detail queries in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/mapper/**`
-- [x] T023 [US1] Implement ygm-mjs admin service (list/detail/status update) in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/service/**`
-- [x] T024 [US1] Integrate linked user summary lookups via ygm-user RPC in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/service/**`
-- [x] T025 [US1] Implement ygm-mjs admin controller endpoints in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/controller/**`
+- T021 [P] [US1] Create ygm-mjs entity/model mapping for `ygm_cleaner_profile` in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/domain/**`
+- T022 [P] [US1] Create ygm-mjs mapper/repository for list/detail queries in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/mapper/**`
+- T023 [US1] Implement ygm-mjs admin service (list/detail/status update) in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/service/**`
+- T024 [US1] Integrate linked user summary lookups via ygm-user RPC in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/service/**`
+- T025 [US1] Implement ygm-mjs admin controller endpoints in `ruoyi-modules/ygm-system/ygm-mjs/src/main/java/**/controller/**`
 
 ### Frontend (users + mjs pages)
 
-- [x] T026 [P] [US1] Add API client methods for user admin endpoints in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/user.ts`
-- [x] T027 [P] [US1] Add API client methods for mjs admin endpoints in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/mjs.ts`
-- [x] T028 [US1] Build “用户管理” list + filters page in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/user/index.vue`
-- [x] T029 [US1] Build “用户详情” page/drawer in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/user/detail.vue`
-- [x] T030 [US1] Build “喵洁士管理” list + filters page in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mjs/index.vue`
-- [x] T031 [US1] Build “喵洁士详情” page/drawer (include linked user summary) in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mjs/detail.vue`
+- T026 [P] [US1] Add API client methods for user admin endpoints in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/user.ts`
+- T027 [P] [US1] Add API client methods for mjs admin endpoints in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/mjs.ts`
+- T028 [US1] Build “用户管理” list + filters page in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/user/index.vue`
+- T029 [US1] Build “用户详情” page/drawer in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/user/detail.vue`
+- T030 [US1] Build “喵洁士管理” list + filters page in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mjs/index.vue`
+- T031 [US1] Build “喵洁士详情” page/drawer (include linked user summary) in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mjs/detail.vue`
 
 **Checkpoint**: US1 works end-to-end for list/detail/status updates for users and cleaners.
 
@@ -93,25 +93,26 @@ description: "Tasks for admin modules 1-4 implementation"
 **Goal**: Admin can maintain categories/products/SKUs and view mall orders list/detail.
 
 **Independent Test**:
+
 - Create/edit a category
 - View product detail including SKUs
 - View order detail including items and user summary
 
 ### Backend (ygm-mall)
 
-- [x] T032 [P] [US2] Create mall entities/mappers for `ygm_mall_category` in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/domain/**` and `.../mapper/**`
-- [x] T033 [P] [US2] Create mall entities/mappers for `ygm_mall_product` + `ygm_mall_sku` in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/domain/**` and `.../mapper/**`
-- [x] T034 [P] [US2] Create mall entities/mappers for `ygm_mall_order` + `ygm_mall_order_item` in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/domain/**` and `.../mapper/**`
-- [x] T035 [US2] Implement category admin service + controller in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/service/**` and `.../controller/**`
-- [x] T036 [US2] Implement product/SKU admin service + controller in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/service/**` and `.../controller/**`
-- [x] T037 [US2] Implement order view service + controller in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/service/**` and `.../controller/**`
+- T032 [P] [US2] Create mall entities/mappers for `ygm_mall_category` in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/domain/`** and `.../mapper/**`
+- T033 [P] [US2] Create mall entities/mappers for `ygm_mall_product` + `ygm_mall_sku` in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/domain/**` and `.../mapper/**`
+- T034 [P] [US2] Create mall entities/mappers for `ygm_mall_order` + `ygm_mall_order_item` in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/domain/**` and `.../mapper/**`
+- T035 [US2] Implement category admin service + controller in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/service/**` and `.../controller/**`
+- T036 [US2] Implement product/SKU admin service + controller in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/service/**` and `.../controller/**`
+- T037 [US2] Implement order view service + controller in `ruoyi-modules/ygm-system/ygm-mall/src/main/java/**/service/**` and `.../controller/**`
 
 ### Frontend (mall pages)
 
-- [x] T038 [P] [US2] Add mall API client methods in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/mall.ts`
-- [x] T039 [US2] Build “类目管理” page in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mall/category/index.vue`
-- [x] T040 [US2] Build “商品管理” list + detail (include SKU list) in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mall/product/index.vue` and `.../detail.vue`
-- [x] T041 [US2] Build “订单管理” list + detail (include items) in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mall/order/index.vue` and `.../detail.vue`
+- T038 [P] [US2] Add mall API client methods in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/mall.ts`
+- T039 [US2] Build “类目管理” page in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mall/category/index.vue`
+- T040 [US2] Build “商品管理” list + detail (include SKU list) in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mall/product/index.vue` and `.../detail.vue`
+- T041 [US2] Build “订单管理” list + detail (include items) in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/mall/order/index.vue` and `.../detail.vue`
 
 **Checkpoint**: US2 works end-to-end for category/product/SKU maintenance and order list/detail views.
 
@@ -122,29 +123,30 @@ description: "Tasks for admin modules 1-4 implementation"
 **Goal**: Admin can list/view moments and approve/reject; admin can view adoption listings and applications.
 
 **Independent Test**:
+
 - View a moment and approve/reject with reason (reject requires reason)
 - View adoption listing detail and application detail
 
 ### Backend (ygm-social)
 
-- [ ] T042 [P] [US3] Create social entities/mappers for `ygm_moment` (+ optional `ygm_comment`) in `ruoyi-modules/ygm-system/ygm-social/src/main/java/**/domain/**` and `.../mapper/**`
-- [ ] T043 [US3] Implement moment admin service (list/detail/audit) in `ruoyi-modules/ygm-system/ygm-social/src/main/java/**/service/**`
-- [ ] T044 [US3] Implement moment admin controller in `ruoyi-modules/ygm-system/ygm-social/src/main/java/**/controller/**`
+- T042 [P] [US3] Create social entities/mappers for `ygm_moment` (+ optional `ygm_comment`) in `ruoyi-modules/ygm-system/ygm-social/src/main/java/**/domain/`** and `.../mapper/**`
+- T043 [US3] Implement moment admin service (list/detail/audit) in `ruoyi-modules/ygm-system/ygm-social/src/main/java/**/service/**`
+- T044 [US3] Implement moment admin controller in `ruoyi-modules/ygm-system/ygm-social/src/main/java/**/controller/**`
 
 ### Backend (ygm-adoption)
 
-- [ ] T045 [P] [US3] Create adoption entities/mappers for `ygm_adoption` in `ruoyi-modules/ygm-system/ygm-adoption/src/main/java/**/domain/**` and `.../mapper/**`
-- [ ] T046 [P] [US3] Create adoption entities/mappers for `ygm_adoption_apply` in `ruoyi-modules/ygm-system/ygm-adoption/src/main/java/**/domain/**` and `.../mapper/**`
-- [ ] T047 [US3] Implement adoption admin services (listing list/detail; applications list/detail) in `ruoyi-modules/ygm-system/ygm-adoption/src/main/java/**/service/**`
-- [ ] T048 [US3] Implement adoption admin controllers in `ruoyi-modules/ygm-system/ygm-adoption/src/main/java/**/controller/**`
+- T045 [P] [US3] Create adoption entities/mappers for `ygm_adoption` in `ruoyi-modules/ygm-system/ygm-adoption/src/main/java/**/domain/**` and `.../mapper/**`
+- T046 [P] [US3] Create adoption entities/mappers for `ygm_adoption_apply` in `ruoyi-modules/ygm-system/ygm-adoption/src/main/java/**/domain/**` and `.../mapper/**`
+- T047 [US3] Implement adoption admin services (listing list/detail; applications list/detail) in `ruoyi-modules/ygm-system/ygm-adoption/src/main/java/**/service/**`
+- T048 [US3] Implement adoption admin controllers in `ruoyi-modules/ygm-system/ygm-adoption/src/main/java/**/controller/**`
 
 ### Frontend (social + adoption pages)
 
-- [ ] T049 [P] [US3] Add social API client methods in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/social.ts`
-- [ ] T050 [P] [US3] Add adoption API client methods in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/adoption.ts`
-- [ ] T051 [US3] Build “咪圈治理” list + detail + audit action in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/social/moment/index.vue` and `.../detail.vue`
-- [ ] T052 [US3] Build “领养治理-送养信息” list + detail in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/adoption/listing/index.vue` and `.../detail.vue`
-- [ ] T053 [US3] Build “领养治理-申请管理” list + detail in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/adoption/apply/index.vue` and `.../detail.vue`
+- T049 [P] [US3] Add social API client methods in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/social.ts`
+- T050 [P] [US3] Add adoption API client methods in `ruoyi-plus-vben5/apps/web-antd/src/api/ygm/adoption.ts`
+- T051 [US3] Build “咪圈治理” list + detail + audit action in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/social/moment/index.vue` and `.../detail.vue`
+- T052 [US3] Build “领养治理-送养信息” list + detail in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/adoption/listing/index.vue` and `.../detail.vue`
+- T053 [US3] Build “领养治理-申请管理” list + detail in `ruoyi-plus-vben5/apps/web-antd/src/views/ygm/adoption/apply/index.vue` and `.../detail.vue`
 
 **Checkpoint**: US3 works end-to-end for social audit and adoption views.
 
@@ -154,10 +156,10 @@ description: "Tasks for admin modules 1-4 implementation"
 
 **Purpose**: Cross-cutting improvements and validation steps.
 
-- [ ] T054 [P] Run backend compilation for affected modules and fix build issues (Maven at repo root)
-- [ ] T055 [P] Run frontend typecheck/lint/build for `ruoyi-plus-vben5/apps/web-antd/` and fix issues
-- [ ] T056 Ensure no sensitive data is logged in ygm modules (spot-check log statements)
-- [ ] T057 Validate quickstart smoke checks in `specs/001-ygm-admin-modules/quickstart.md` and update doc if steps changed
+- T054 [P] Run backend compilation for affected modules and fix build issues (Maven at repo root)
+- T055 [P] Run frontend typecheck/lint/build for `ruoyi-plus-vben5/apps/web-antd/` and fix issues
+- T056 Ensure no sensitive data is logged in ygm modules (spot-check log statements)
+- T057 Validate quickstart smoke checks in `specs/001-ygm-admin-modules/quickstart.md` and update doc if steps changed
 
 ---
 
@@ -219,3 +221,4 @@ description: "Tasks for admin modules 1-4 implementation"
 
 - [P] tasks = different files, no dependencies
 - Keep SQL baseline (`doc/ygm_cat_care.sql`) in sync with schema changes in the same change set
+
