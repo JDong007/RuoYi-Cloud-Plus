@@ -18,7 +18,7 @@
 -->
 
 **Language/Version**: Java 17 (backend) + TypeScript (frontend)  
-**Primary Dependencies**: Spring Boot 3.5.x / Spring Cloud 2025.0.x (backend), Vue 3 + Vben5 (frontend)  
+**Primary Dependencies**: Spring Boot 3.5.x / Spring Cloud 2025.0.x (backend), Vue 3 + Vben5 + antdv-next (frontend)  
 **Storage**: Relational DB via MyBatis-Plus (project-standard); Redis (where needed)  
 **Testing**: Maven Surefire (backend) + Vitest/Playwright (frontend, where applicable)  
 **Target Platform**: Linux server (backend) + modern browsers (frontend)

@@ -46,3 +46,19 @@ nbdist/
 !*/build/*.xml
 
 .flattened-pom.xml
+
+######################################################################
+# Node.js / Frontend
+
+node_modules/
+dist/
+*.local
+.env*
+!.env.example
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+coverage/
+

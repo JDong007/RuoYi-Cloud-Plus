@@ -1,16 +1,18 @@
 <!--
 Sync Impact Report
 
-- Version change: UNSPECIFIED → 1.0.0
-- Modified principles: N/A (template initialization)
-- Added sections: Core Principles (filled), Technology Stack & Architecture Constraints, Development Workflow & Quality Gates, Governance (filled)
+- Version change: 1.1.0 → 1.1.1
+- Modified principles:
+  - N/A (technology stack clarification only)
+- Added sections: N/A
 - Removed sections: N/A
 - Templates requiring updates:
-  - ✅ updated: .specify/templates/plan-template.md
-  - ✅ updated: .specify/templates/tasks-template.md
-  - ⚠ pending: .specify/templates/spec-template.md (kept generic; no constitution-coupled gates)
-  - ⚠ pending: .specify/templates/checklist-template.md (kept generic)
-  - ⚠ pending: .specify/templates/agent-file-template.md (kept generic)
+  - ✅ updated: .specify/templates/plan-template.md (added antdv-next to frontend dependencies)
+  - ✅ updated: .specify/memory/constitution.md (clarified frontend UI library)
+  - ✅ updated: .specify/templates/tasks-template.md (no change needed)
+  - ✅ updated: .specify/templates/spec-template.md (kept generic; no constitution-coupled gates)
+  - ✅ updated: .specify/templates/checklist-template.md (kept generic)
+  - ✅ updated: .specify/templates/agent-file-template.md (kept generic)
 - Deferred TODOs:
   - TODO(RATIFICATION_DATE): original adoption date is unknown in this repo snapshot
 -->
@@ -53,6 +55,9 @@ Sync Impact Report
   - migration plan (what changes, who updates first, rollout steps)
   - compatibility strategy (new endpoint/versioned field/feature flag)
 - Database changes MUST be forward-compatible with existing deployments (avoid destructive operations without a rollback story).
+- Database schema is currently tracked via `doc/ygm_cat_care.sql` and MUST be kept in sync with backend code:
+  - Any schema change MUST update `doc/ygm_cat_care.sql` in the same change set.
+  - If a change is risky or destructive, include an explicit rollback SQL snippet in the feature plan.
 - Keep solutions as simple as possible: prefer extending existing modules/patterns over introducing new frameworks.
 
 ## Technology Stack & Architecture Constraints
@@ -62,9 +67,11 @@ Sync Impact Report
 - Multi-module Maven project; prefer adding capabilities as modules/plugins consistent with existing structure.
 - Persistence: MyBatis/MyBatis-Plus (and existing extensions). Prefer consistent patterns over custom ORM layers.
 - Core infrastructure commonly present in this stack (use existing integration if applicable): Nacos, Gateway, Dubbo, Sentinel, Seata, Redis/Redisson, MQ, Prometheus/Grafana, SkyWalking.
+- Database (current project): `ygm_cat_care` (schema export at `doc/ygm_cat_care.sql`)
 
 ### Frontend (`ruoyi-plus-vben5/`)
 - Vben5 monorepo, **Vue 3 + TypeScript**, Node 20+ with **pnpm** and **turbo**.
+- UI component library: **antdv-next** (the Vue 3 successor to `ant-design-vue`; NOT the legacy `ant-design-vue` v1/v3 branch).
 - Primary app likely lives under `ruoyi-plus-vben5/apps/web-antd/` (do not assume other apps are deployed unless specified).
 
 ### Shared Constraints
@@ -105,4 +112,4 @@ This constitution defines non-negotiable engineering rules for this repository.
 - Feature plans MUST include a “Constitution Check” section and list the relevant gates.
 - Reviews MUST check for: boundary contract adherence, security defaults, quality gates, and observability.
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): unknown original adoption date | **Last Amended**: 2026-04-27
+**Version**: 1.1.1 | **Ratified**: TODO(RATIFICATION_DATE): unknown original adoption date | **Last Amended**: 2026-04-29

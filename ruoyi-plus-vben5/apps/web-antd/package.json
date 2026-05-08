@@ -55,7 +55,9 @@
     "echarts": "catalog:",
     "lodash-es": "catalog:",
     "motion-v": "catalog:",
+    "ol": "^10.9.0",
     "pinia": "catalog:",
+    "sortablejs": "catalog:",
     "tinymce": "catalog:",
     "unplugin-vue-components": "catalog:",
     "version-polling": "catalog:",
@@ -63,6 +65,7 @@
     "vue-router": "catalog:"
   },
   "devDependencies": {
-    "@types/lodash-es": "catalog:"
+    "@types/lodash-es": "catalog:",
+    "@types/sortablejs": "catalog:"
   }
 }

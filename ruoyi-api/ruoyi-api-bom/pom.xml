@@ -41,6 +41,13 @@
                 <version>${revision}</version>
             </dependency>
 
+            <!-- 约个喵用户 RPC 接口 -->
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>ygm-api-user</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 </project>
