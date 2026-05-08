@@ -3,38 +3,36 @@ import type { VbenFormSchema } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import type { YgmFeedingPointVo } from '#/api/ygm/operation';
 
-export function querySchema(): VbenFormSchema[] {
-  return [
-    {
-      component: 'Select',
-      componentProps: {
-        options: [
-          { label: '已绝育', value: 1 },
-          { label: '未绝育', value: 0 },
-        ],
-      },
-      fieldName: 'isNeutered',
-      label: '绝育状态',
+export const querySchema: VbenFormSchema[] = [
+  {
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '已绝育', value: 1 },
+        { label: '未绝育', value: 0 },
+      ],
     },
-    {
-      component: 'Select',
-      componentProps: {
-        options: [
-          { label: '一般', value: 1 },
-          { label: '较急', value: 2 },
-          { label: '紧急', value: 3 },
-        ],
-      },
-      fieldName: 'urgencyLevel',
-      label: '紧急程度',
+    fieldName: 'isNeutered',
+    label: '绝育状态',
+  },
+  {
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '一般', value: 1 },
+        { label: '较急', value: 2 },
+        { label: '紧急', value: 3 },
+      ],
     },
-    {
-      component: 'Input',
-      fieldName: 'keyword',
-      label: '关键词',
-    },
-  ];
-}
+    fieldName: 'urgencyLevel',
+    label: '紧急程度',
+  },
+  {
+    component: 'Input',
+    fieldName: 'keyword',
+    label: '关键词',
+  },
+];
 
 export const columns: VxeGridProps<YgmFeedingPointVo>['columns'] = [
   { field: 'id', title: 'ID', width: 80 },

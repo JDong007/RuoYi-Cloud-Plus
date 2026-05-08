@@ -3,41 +3,39 @@ import type { VbenFormSchema } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import type { YgmEvaluationVo } from '#/api/ygm/operation';
 
-export function querySchema(): VbenFormSchema[] {
-  return [
-    {
-      component: 'Select',
-      componentProps: {
-        options: [
-          { label: '铲屎官评喵洁士', value: 1 },
-          { label: '喵洁士评铲屎官', value: 2 },
-        ],
-      },
-      fieldName: 'evaluatorType',
-      label: '评价类型',
+export const querySchema: VbenFormSchema[] = [
+  {
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '铲屎官评喵洁士', value: 1 },
+        { label: '喵洁士评铲屎官', value: 2 },
+      ],
     },
-    {
-      component: 'InputNumber',
-      fieldName: 'overallRatingMin',
-      label: '最低评分',
-    },
-    {
-      component: 'InputNumber',
-      fieldName: 'overallRatingMax',
-      label: '最高评分',
-    },
-    {
-      component: 'Input',
-      fieldName: 'orderId',
-      label: '订单ID',
-    },
-    {
-      component: 'RangePicker',
-      fieldName: 'timeRange',
-      label: '评价时间',
-    },
-  ];
-}
+    fieldName: 'evaluatorType',
+    label: '评价类型',
+  },
+  {
+    component: 'InputNumber',
+    fieldName: 'overallRatingMin',
+    label: '最低评分',
+  },
+  {
+    component: 'InputNumber',
+    fieldName: 'overallRatingMax',
+    label: '最高评分',
+  },
+  {
+    component: 'Input',
+    fieldName: 'orderId',
+    label: '订单ID',
+  },
+  {
+    component: 'RangePicker',
+    fieldName: 'timeRange',
+    label: '评价时间',
+  },
+];
 
 export const columns: VxeGridProps<YgmEvaluationVo>['columns'] = [
   { field: 'id', title: 'ID', width: 80 },

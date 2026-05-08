@@ -54,7 +54,7 @@ const [BasicDrawer, drawerApi] = useVbenDrawer({
     const { id } = drawerApi.getData() as { id?: number | string };
     isUpdate.value = !!id;
     if (isUpdate.value && id) {
-      const record = await ygmMallBrandDetail(Number(id)).send();
+      const record = await ygmMallBrandDetail(id).send();
       await formApi.setValues(record);
     }
     await markInitialized();
@@ -85,6 +85,8 @@ async function handleClosed() {
   await formApi.resetForm();
   resetInitialized();
 }
+
+defineExpose({ drawerApi });
 </script>
 
 <template>

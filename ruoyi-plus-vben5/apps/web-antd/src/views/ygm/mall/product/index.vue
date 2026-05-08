@@ -1,3 +1,87 @@
+<script lang="ts" setup>
+import type { VxeGridProps } from '#/adapter/vxe-table';
+import type { YgmMallProductVo } from '#/api/ygm/mall';
+
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+import { Page } from '@vben/common-ui';
+
+import { message, Popconfirm, Space } from 'antdv-next';
+
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
+import {
+  ygmMallProductChangeStatus,
+  ygmMallProductDelete,
+  ygmMallProductList,
+} from '#/api/ygm/mall';
+import ApiSwitch from '#/components/global/api-switch.vue';
+
+import { columns, querySchema } from './data';
+import DetailDrawer from './detail.vue';
+
+const router = useRouter();
+const gridRef = ref();
+const detailRef = ref<InstanceType<typeof DetailDrawer>>();
+
+const gridOptions: VxeGridProps = {
+  columns,
+  pagerConfig: {},
+  proxyConfig: {
+    ajax: {
+      query: async ({ page }, formValues = {}) => {
+        const res = await ygmMallProductList({
+          ...formValues,
+          pageNum: page.currentPage,
+          pageSize: page.pageSize,
+        }).send();
+        return { rows: res.rows, total: res.total };
+      },
+    },
+  },
+  rowConfig: {
+    keyField: 'id',
+  },
+};
+
+const [VbenVxeGrid, gridApi] = useVbenVxeGrid({
+  formOptions: {
+    schema: querySchema,
+    showAdvancedButton: true,
+  },
+  gridOptions,
+});
+
+function handleDetail(id: number) {
+  detailRef.value?.drawerApi.setData({ id });
+  detailRef.value?.drawerApi.open();
+}
+
+function handleAdd() {
+  router.push('/ygm/mall/product/create');
+}
+
+function handleEdit(row: YgmMallProductVo) {
+  router.push(`/ygm/mall/product/edit/${row.id}`);
+}
+
+function handleEditFromDetail(id: number) {
+  router.push(`/ygm/mall/product/edit/${id}`);
+}
+
+async function handleDelete(row: YgmMallProductVo) {
+  await ygmMallProductDelete([row.id]).send();
+  message.success('删除成功');
+  await gridApi.query();
+}
+
+async function handleStatus(productId: number, checked: boolean) {
+  await ygmMallProductChangeStatus({ productId, status: checked ? 1 : 0 }).send();
+  message.success('状态已更新');
+  await gridApi.query();
+}
+</script>
+
 <template>
   <Page auto-content-height>
     <VbenVxeGrid ref="gridRef" v-bind="gridOptions">
@@ -30,89 +114,6 @@
     </VbenVxeGrid>
 
     <DetailDrawer ref="detailRef" @edit="handleEditFromDetail" />
-    <ProductDrawer ref="drawerRef" @reload="gridApi.query()" />
   </Page>
 </template>
-
-<script lang="ts" setup>
-import { ref } from 'vue';
-import { message, Popconfirm, Space } from 'antdv-next';
-import { Page } from '@vben/common-ui';
-import { useVbenVxeGrid } from '#/adapter/vxe-table';
-
-import type { VxeGridProps } from '#/adapter/vxe-table';
-import type { YgmMallProductVo } from '#/api/ygm/mall';
-import ApiSwitch from '#/components/global/api-switch.vue';
-import {
-  ygmMallProductChangeStatus,
-  ygmMallProductDelete,
-  ygmMallProductList,
-} from '#/api/ygm/mall';
-import DetailDrawer from './detail.vue';
-import ProductDrawer from './product-drawer.vue';
-import { columns, querySchema } from './data';
-
-const gridRef = ref();
-const detailRef = ref<InstanceType<typeof DetailDrawer>>();
-const drawerRef = ref<InstanceType<typeof ProductDrawer>>();
-
-const gridOptions: VxeGridProps = {
-  columns,
-  pagerConfig: {},
-  proxyConfig: {
-    ajax: {
-      query: async ({ page }, formValues = {}) => {
-        const res = await ygmMallProductList({
-          ...formValues,
-          pageNum: page.currentPage,
-          pageSize: page.pageSize,
-        }).send();
-        return { result: res.rows, total: res.total };
-      },
-    },
-  },
-  rowConfig: {
-    keyField: 'id',
-  },
-};
-
-const [VbenVxeGrid, gridApi] = useVbenVxeGrid({
-  formOptions: {
-    schema: querySchema,
-    showAdvancedButton: true,
-  },
-  gridOptions,
-});
-
-function handleDetail(id: number) {
-  detailRef.value?.drawerApi.open(true, { id });
-}
-
-function handleAdd() {
-  drawerRef.value?.drawerApi.setData({});
-  drawerRef.value?.drawerApi.open();
-}
-
-function handleEdit(row: YgmMallProductVo) {
-  drawerRef.value?.drawerApi.setData({ id: row.id });
-  drawerRef.value?.drawerApi.open();
-}
-
-function handleEditFromDetail(id: number) {
-  drawerRef.value?.drawerApi.setData({ id });
-  drawerRef.value?.drawerApi.open();
-}
-
-async function handleDelete(row: YgmMallProductVo) {
-  await ygmMallProductDelete([row.id]).send();
-  message.success('删除成功');
-  await gridApi.query();
-}
-
-async function handleStatus(productId: number, checked: boolean) {
-  await ygmMallProductChangeStatus({ productId, status: checked ? 1 : 0 }).send();
-  message.success('状态已更新');
-  await gridApi.query();
-}
-</script>
 

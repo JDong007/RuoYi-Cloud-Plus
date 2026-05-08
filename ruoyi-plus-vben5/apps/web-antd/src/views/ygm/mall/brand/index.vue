@@ -54,7 +54,7 @@ const gridOptions: VxeGridProps = {
           pageNum: page.currentPage,
           pageSize: page.pageSize,
         }).send();
-        return { result: res.rows, total: res.total };
+        return { rows: res.rows, total: res.total };
       },
     },
   },
@@ -72,7 +72,8 @@ const [VbenVxeGrid, gridApi] = useVbenVxeGrid({
 });
 
 function handleDetail(id: number) {
-  detailRef.value?.drawerApi.open(true, { id });
+  detailRef.value?.drawerApi.setData({ id });
+  detailRef.value?.drawerApi.open();
 }
 
 function handleAdd() {

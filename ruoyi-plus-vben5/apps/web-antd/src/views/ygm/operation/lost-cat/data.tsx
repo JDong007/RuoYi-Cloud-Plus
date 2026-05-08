@@ -3,32 +3,30 @@ import type { VbenFormSchema } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import type { YgmLostCatVo } from '#/api/ygm/operation';
 
-export function querySchema(): VbenFormSchema[] {
-  return [
-    {
-      component: 'Select',
-      componentProps: {
-        options: [
-          { label: '寻找中', value: 0 },
-          { label: '已找回', value: 1 },
-          { label: '已放弃', value: 2 },
-        ],
-      },
-      fieldName: 'status',
-      label: '状态',
+export const querySchema: VbenFormSchema[] = [
+  {
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '寻找中', value: 0 },
+        { label: '已找回', value: 1 },
+        { label: '已放弃', value: 2 },
+      ],
     },
-    {
-      component: 'Input',
-      fieldName: 'keyword',
-      label: '关键词',
-    },
-    {
-      component: 'RangePicker',
-      fieldName: 'timeRange',
-      label: '发布时间',
-    },
-  ];
-}
+    fieldName: 'status',
+    label: '状态',
+  },
+  {
+    component: 'Input',
+    fieldName: 'keyword',
+    label: '关键词',
+  },
+  {
+    component: 'RangePicker',
+    fieldName: 'timeRange',
+    label: '发布时间',
+  },
+];
 
 export const columns: VxeGridProps<YgmLostCatVo>['columns'] = [
   { field: 'id', title: 'ID', width: 80 },

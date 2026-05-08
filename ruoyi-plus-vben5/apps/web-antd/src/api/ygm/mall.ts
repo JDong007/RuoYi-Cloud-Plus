@@ -10,11 +10,20 @@ export interface YgmMallCategoryVo {
   updatedAt?: string;
 }
 
+export interface YgmMallProductImageVo {
+  id: number;
+  ossId: string;
+  url?: string;
+  sortOrder?: number;
+  isMain?: number;
+}
+
 export interface YgmMallProductVo {
   id: number;
   categoryId: number;
   productName: string;
-  mainImage?: string;
+  productDesc?: string;
+  images?: YgmMallProductImageVo[];
   merchantType?: number;
   isSubscription?: number;
   subscriptionDiscount?: string;
@@ -115,7 +124,7 @@ export function ygmMallBrandDetail(id: number) {
   return alovaInstance.Get<YgmMallBrandVo>(`/ygm/mall/brand/${id}`);
 }
 
-export function ygmMallBrandCreate(data: Omit<YgmMallBrandVo, 'id' | 'createdAt' | 'updatedAt'>) {
+export function ygmMallBrandCreate(data: Omit<YgmMallBrandVo, 'createdAt' | 'id' | 'updatedAt'>) {
   return alovaInstance.Post('/ygm/mall/brand/create', data);
 }
 
@@ -135,7 +144,11 @@ export function ygmMallCategoryDetail(id: number) {
   return alovaInstance.Get<YgmMallCategoryVo>(`/ygm/mall/category/${id}`);
 }
 
-export function ygmMallCategoryCreate(data: Omit<YgmMallCategoryVo, 'id' | 'createdAt' | 'updatedAt'>) {
+export function ygmMallCategoryTree(params?: { categoryName?: string }) {
+  return alovaInstance.Get<YgmMallCategoryVo[]>('/ygm/mall/category/tree', { params });
+}
+
+export function ygmMallCategoryCreate(data: Omit<YgmMallCategoryVo, 'createdAt' | 'id' | 'updatedAt'>) {
   return alovaInstance.Post('/ygm/mall/category/create', data);
 }
 
@@ -155,7 +168,7 @@ export function ygmMallProductDetail(id: number) {
   return alovaInstance.Get<YgmMallProductVo>(`/ygm/mall/product/${id}`);
 }
 
-export function ygmMallProductCreate(data: Omit<YgmMallProductVo, 'id' | 'createdAt' | 'updatedAt' | 'salesCount'>) {
+export function ygmMallProductCreate(data: Omit<YgmMallProductVo, 'createdAt' | 'id' | 'salesCount' | 'updatedAt'>) {
   return alovaInstance.Post('/ygm/mall/product/create', data);
 }
 

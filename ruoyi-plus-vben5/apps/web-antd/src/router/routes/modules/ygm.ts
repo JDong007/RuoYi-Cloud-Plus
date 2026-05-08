@@ -53,6 +53,18 @@ const routes: RouteRecordRaw[] = [
             meta: { title: '商品管理' },
           },
           {
+            name: 'YgmMallProductCreate',
+            path: '/ygm/mall/product/create',
+            component: () => import('#/views/ygm/mall/product/form/index.vue'),
+            meta: { title: '新增商品', hideInMenu: true, activeMenu: '/ygm/mall/product' },
+          },
+          {
+            name: 'YgmMallProductEdit',
+            path: '/ygm/mall/product/edit/:id',
+            component: () => import('#/views/ygm/mall/product/form/index.vue'),
+            meta: { title: '编辑商品', hideInMenu: true, activeMenu: '/ygm/mall/product' },
+          },
+          {
             name: 'YgmMallOrder',
             path: '/ygm/mall/order',
             component: () => import('#/views/ygm/mall/order/index.vue'),

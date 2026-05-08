@@ -39,7 +39,7 @@ const gridOptions: VxeGridProps = {
           pageNum: page.currentPage,
           pageSize: page.pageSize,
         }).send();
-        return { result: res.rows, total: res.total };
+        return { rows: res.rows, total: res.total };
       },
     },
   },

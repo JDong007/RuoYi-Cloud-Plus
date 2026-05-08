@@ -2,6 +2,8 @@ import type { FormSchemaGetter } from '#/adapter/form';
 import type { VbenFormSchema } from '#/adapter/form';
 import type { VxeGridPropTypes } from '#/adapter/vxe-table';
 
+import type { YgmMallProductVo } from '#/api/ygm/mall';
+
 export const querySchema: VbenFormSchema[] = [
   {
     component: 'Input',
@@ -43,6 +45,17 @@ export const columns: VxeGridPropTypes.Columns = [
   { field: 'stock', title: '库存', width: 100 },
   { field: 'salesCount', title: '销量', width: 100 },
   { field: 'status', title: '状态', width: 120, slots: { default: 'status' } },
+  {
+    field: 'images',
+    title: '图片',
+    width: 100,
+    slots: {
+      default: ({ row }: { row: YgmMallProductVo }) => {
+        const count = row.images?.length ?? 0;
+        return count > 0 ? `${count} 张` : '-';
+      },
+    },
+  },
   { field: 'createdAt', title: '创建时间', width: 180 },
   { field: 'updatedAt', title: '更新时间', width: 180 },
   { field: 'action', title: '操作', width: 180, fixed: 'right', slots: { default: 'action' } },

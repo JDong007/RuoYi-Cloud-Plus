@@ -1,3 +1,30 @@
+<script lang="ts" setup>
+import type { YgmMallCategoryVo } from '#/api/ygm/mall';
+
+import { computed, ref } from 'vue';
+
+import { useVbenDrawer } from '@vben/common-ui';
+
+import { Descriptions, DescriptionsItem } from 'antdv-next';
+
+import { ygmMallCategoryDetail } from '#/api/ygm/mall';
+
+const detail = ref<YgmMallCategoryVo>();
+
+const [Drawer, drawerApi] = useVbenDrawer({
+  async onOpenChange(isOpen) {
+    if (!isOpen) return;
+    const data = drawerApi.getData() as { id?: number };
+    if (!data?.id) return;
+    detail.value = await ygmMallCategoryDetail(data.id).send();
+  },
+});
+
+const drawerProps = computed(() => Drawer);
+
+defineExpose({ drawerApi });
+</script>
+
 <template>
   <Drawer title="类目详情" v-bind="drawerProps">
     <Descriptions bordered :column="1" size="small">
@@ -10,27 +37,4 @@
     </Descriptions>
   </Drawer>
 </template>
-
-<script lang="ts" setup>
-import { computed, ref } from 'vue';
-import { useVbenDrawer } from '@vben/common-ui';
-import { Descriptions, DescriptionsItem } from 'antdv-next';
-
-import type { YgmMallCategoryVo } from '#/api/ygm/mall';
-import { ygmMallCategoryDetail } from '#/api/ygm/mall';
-
-const detail = ref<YgmMallCategoryVo>();
-
-const [Drawer, drawerApi] = useVbenDrawer({
-  async onOpenChange(open, data?: { id: number }) {
-    if (!open) return;
-    if (!data?.id) return;
-    detail.value = await ygmMallCategoryDetail(data.id).send();
-  },
-});
-
-const drawerProps = computed(() => Drawer);
-
-defineExpose({ drawerApi });
-</script>
 

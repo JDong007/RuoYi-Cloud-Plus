@@ -11,25 +11,15 @@ export const querySchema: VbenFormSchema[] = [
     fieldName: 'categoryName',
     label: '类目名称',
   },
-  {
-    component: 'InputNumber',
-    componentProps: {
-      placeholder: '父类目ID',
-      style: { width: '100%' },
-    },
-    fieldName: 'parentId',
-    label: '父类目ID',
-  },
 ];
 
 export const columns: VxeGridPropTypes.Columns = [
   { field: 'id', title: 'ID', width: 100 },
-  { field: 'parentId', title: '父类目ID', width: 120 },
-  { field: 'categoryName', title: '类目名称', minWidth: 180 },
+  { field: 'categoryName', title: '类目名称', minWidth: 240, treeNode: true },
   { field: 'sortOrder', title: '排序', width: 100 },
   { field: 'createdAt', title: '创建时间', width: 180 },
   { field: 'updatedAt', title: '更新时间', width: 180 },
-  { field: 'action', title: '操作', width: 120, fixed: 'right', slots: { default: 'action' } },
+  { field: 'action', title: '操作', width: 200, fixed: 'right', slots: { default: 'action' } },
 ];
 
 export const drawerSchema: FormSchemaGetter = () => [
@@ -38,28 +28,52 @@ export const drawerSchema: FormSchemaGetter = () => [
     dependencies: { show: () => false, triggerFields: [''] },
     fieldName: 'id',
     label: 'id',
+    componentProps: {
+      id: 'id',
+    },
   },
   {
-    component: 'InputNumber',
+    component: 'TreeSelect',
     fieldName: 'parentId',
-    label: '父类目ID',
+    label: '所属类目',
+    componentProps: {
+      id: 'parentId',
+      placeholder: '请选择所属类目（不选则为一级类目）',
+      allowClear: true,
+      showSearch: true,
+      treeDefaultExpandAll: true,
+      treeNodeFilterProp: 'categoryName',
+    },
   },
   {
     component: 'Input',
     fieldName: 'categoryName',
     label: '类目名称',
     rules: 'required',
+    componentProps: {
+      id: 'categoryName',
+    },
   },
   {
-    component: 'Input',
+    component: 'ImageUpload',
     fieldName: 'categoryIcon',
     label: '类目图标',
+    componentProps: {
+      id: 'categoryIcon',
+      maxCount: 1,
+      accept: 'image/*',
+      listType: 'picture-card',
+      helpMessage: true,
+    },
   },
   {
     component: 'InputNumber',
     fieldName: 'sortOrder',
-    label: '排序',
+    label: '显示排序',
     defaultValue: 0,
+    componentProps: {
+      class: 'w-full',
+    },
   },
 ];
 

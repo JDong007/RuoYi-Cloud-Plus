@@ -26,7 +26,7 @@ export interface YgmMomentVO {
   viewCount?: number;
   createdAt?: string;
   updatedAt?: string;
-  userSummary?: YgmUserSummaryVO | null;
+  userSummary?: null | YgmUserSummaryVO;
 }
 
 export interface YgmMomentQuery extends PageQuery {
@@ -45,9 +45,9 @@ export interface YgmMomentAuditBody {
 }
 
 enum Api {
+  audit = '/ygm/social/moment/audit',
   detail = '/ygm/social/moment',
   list = '/ygm/social/moment/list',
-  audit = '/ygm/social/moment/audit',
 }
 
 export function ygmMomentList(params?: YgmMomentQuery) {

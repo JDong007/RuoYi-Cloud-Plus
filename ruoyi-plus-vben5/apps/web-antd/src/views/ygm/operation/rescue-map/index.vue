@@ -1,9 +1,9 @@
 <template>
   <Page auto-content-height>
-    <Card class="h-full">
-      <Tabs v-model:activeKey="activeTab">
-        <TabPane key="map" tab="地图视图">
-          <div class="relative h-[calc(100vh-260px)] w-full">
+    <Card class="flex h-full flex-col">
+      <Tabs v-model:activeKey="activeTab" class="flex-1">
+        <TabPane key="map" tab="地图视图" class="h-full">
+          <div class="relative h-full w-full">
             <div ref="mapRef" class="h-full w-full"></div>
             <!-- Popup -->
             <div v-if="popupVisible" class="absolute z-10 rounded bg-white p-3 shadow-lg" :style="popupStyle">
@@ -217,9 +217,46 @@ onMounted(() => {
 watch(activeTab, (val) => {
   if (val === 'map') {
     nextTick(() => {
-      initMap();
+      if (!mapInstance.value) {
+        initMap();
+      } else {
+        mapInstance.value.updateSize();
+      }
       loadMapData();
     });
   }
 });
 </script>
+
+<style lang="scss" scoped>
+:deep(.ant-card-body) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+
+:deep(.ant-tabs) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+:deep(.ant-tabs-nav) {
+  margin-bottom: 0;
+  padding: 16px 16px 0;
+}
+
+:deep(.ant-tabs-content-holder) {
+  flex: 1;
+  min-height: 0;
+}
+
+:deep(.ant-tabs-content) {
+  height: 100%;
+}
+
+:deep(.ant-tabs-tabpane) {
+  height: 100%;
+}
+</style>

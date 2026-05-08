@@ -51,9 +51,16 @@ export const drawerSchema: FormSchemaGetter = () => [
     rules: 'required',
   },
   {
-    component: 'Input',
+    component: 'ImageUpload',
     fieldName: 'brandLogo',
     label: '品牌Logo',
+    componentProps: {
+      id: 'brandLogo',
+      maxCount: 1,
+      accept: 'image/*',
+      listType: 'picture-card',
+      helpMessage: true,
+    },
   },
   {
     component: 'Input',

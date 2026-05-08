@@ -44,11 +44,11 @@ export interface YgmEvaluationQuery extends PageQuery {
 }
 
 export function ygmEvaluationList(params: YgmEvaluationQuery) {
-  return alovaInstance.Get<PageResult<YgmEvaluationVo>>('/operation/evaluation/list', { params });
+  return alovaInstance.Get<PageResult<YgmEvaluationVo>>('/ygm/operation/evaluation/list', { params });
 }
 
 export function ygmEvaluationDetail(id: number) {
-  return alovaInstance.Get<YgmEvaluationVo>(`/operation/evaluation/${id}`);
+  return alovaInstance.Get<YgmEvaluationVo>(`/ygm/operation/evaluation/${id}`);
 }
 
 // ==================== LostCat ====================
@@ -90,11 +90,11 @@ export interface YgmLostCatQuery extends PageQuery {
 }
 
 export function ygmLostCatList(params: YgmLostCatQuery) {
-  return alovaInstance.Get<PageResult<YgmLostCatVo>>('/operation/lost-cat/list', { params });
+  return alovaInstance.Get<PageResult<YgmLostCatVo>>('/ygm/operation/lost-cat/list', { params });
 }
 
 export function ygmLostCatDetail(id: number) {
-  return alovaInstance.Get<YgmLostCatVo>(`/operation/lost-cat/${id}`);
+  return alovaInstance.Get<YgmLostCatVo>(`/ygm/operation/lost-cat/${id}`);
 }
 
 // ==================== AiScore ====================
@@ -124,11 +124,11 @@ export interface YgmAiScoreQuery extends PageQuery {
 }
 
 export function ygmAiScoreList(params: YgmAiScoreQuery) {
-  return alovaInstance.Get<PageResult<YgmAiScoreVo>>('/operation/ai-score/list', { params });
+  return alovaInstance.Get<PageResult<YgmAiScoreVo>>('/ygm/operation/ai-score/list', { params });
 }
 
 export function ygmAiScoreDetail(id: number) {
-  return alovaInstance.Get<YgmAiScoreVo>(`/operation/ai-score/${id}`);
+  return alovaInstance.Get<YgmAiScoreVo>(`/ygm/operation/ai-score/${id}`);
 }
 
 // ==================== RescueMap ====================
@@ -156,13 +156,13 @@ export interface YgmFeedingPointQuery extends PageQuery {
 }
 
 export function ygmRescueList(params: YgmFeedingPointQuery) {
-  return alovaInstance.Get<PageResult<YgmFeedingPointVo>>('/operation/rescue/list', { params });
+  return alovaInstance.Get<PageResult<YgmFeedingPointVo>>('/ygm/operation/rescue/list', { params });
 }
 
 export function ygmRescueMap(params?: Pick<YgmFeedingPointQuery, 'isNeutered' | 'urgencyLevel'>) {
-  return alovaInstance.Get<YgmFeedingPointVo[]>('/operation/rescue/map', { params });
+  return alovaInstance.Get<YgmFeedingPointVo[]>('/ygm/operation/rescue/map', { params });
 }
 
 export function ygmRescueDetail(id: number) {
-  return alovaInstance.Get<YgmFeedingPointVo>(`/operation/rescue/${id}`);
+  return alovaInstance.Get<YgmFeedingPointVo>(`/ygm/operation/rescue/${id}`);
 }

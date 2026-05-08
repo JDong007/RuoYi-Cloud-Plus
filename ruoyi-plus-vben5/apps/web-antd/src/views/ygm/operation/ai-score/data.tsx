@@ -3,25 +3,23 @@ import type { VbenFormSchema } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import type { YgmAiScoreVo } from '#/api/ygm/operation';
 
-export function querySchema(): VbenFormSchema[] {
-  return [
-    {
-      component: 'Input',
-      fieldName: 'userId',
-      label: '评分用户ID',
-    },
-    {
-      component: 'Input',
-      fieldName: 'catId',
-      label: '猫咪ID',
-    },
-    {
-      component: 'RangePicker',
-      fieldName: 'timeRange',
-      label: '评分时间',
-    },
-  ];
-}
+export const querySchema: VbenFormSchema[] = [
+  {
+    component: 'Input',
+    fieldName: 'userId',
+    label: '评分用户ID',
+  },
+  {
+    component: 'Input',
+    fieldName: 'catId',
+    label: '猫咪ID',
+  },
+  {
+    component: 'RangePicker',
+    fieldName: 'timeRange',
+    label: '评分时间',
+  },
+];
 
 export const columns: VxeGridProps<YgmAiScoreVo>['columns'] = [
   { field: 'id', title: 'ID', width: 80 },
